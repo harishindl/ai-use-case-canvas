@@ -5,65 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Use Case Canvas – score and prioritise AI use cases</title>
 <meta name="description" content="Free, open-source tool to score AI use cases by business value, feasibility, data readiness and risk – with an EU AI Act quick check and a priority matrix. Runs fully in your browser.">
-<style>
-:root{--ink:#0d1321;--ink2:#3a4255;--mute:#7a8194;--line:#dcdfe6;--paper:#fbfbf9;--soft:#f1f3f6;--sig:#0a8f86;--sig2:#5b4bdb;--warn:#c2410c;--bad:#b91c1c}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);font-size:14px;line-height:1.45}
-.mono{font-family:ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
-header{padding:28px 32px 18px;border-bottom:1px solid var(--line);background-image:radial-gradient(circle,rgba(13,19,33,.12) .6px,transparent .9px);background-size:12px 12px}
-header .k{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--ink2)}
-header .k .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 3px rgba(10,143,134,.18);margin-right:7px;vertical-align:1px}
-h1{font-size:28px;letter-spacing:-.6px;margin:6px 0 4px}
-header p{color:var(--ink2);max-width:760px}
-main{padding:22px 32px 40px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:24px}
-@media(max-width:1000px){main{grid-template-columns:1fr}}
-h2{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.6px;text-transform:uppercase;margin:0 0 10px}
-h2 .ix{color:var(--sig);font-family:ui-monospace,Menlo,monospace;font-weight:500}
-h2 .ln{flex:1;height:1px;background:var(--line)}
-.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:16px}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 11px;border-radius:5px;cursor:pointer}
-button:hover{border-color:var(--ink2)}
-button.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
-button.ghost{border-color:transparent;color:var(--mute)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--sig);outline-offset:1px}
-.uc{border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:10px;background:#fff;position:relative}
-.uc .top{display:flex;gap:8px;align-items:center;margin-bottom:8px}
-.uc input[type=text]{flex:1;font:inherit;font-weight:600;border:1px solid transparent;border-bottom:1px dashed var(--line);padding:4px 2px;background:transparent}
-.uc input[type=text]:hover{border-bottom-color:var(--mute)}
-.uc .area{font-weight:400;max-width:170px;color:var(--ink2)}
-.uc .rank{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--mute);min-width:26px}
-.sl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-@media(max-width:640px){.sl{grid-template-columns:repeat(2,1fr)}}
-.sl label{display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;text-transform:uppercase;color:var(--ink2)}
-.sl label b{float:right;color:var(--ink);font-family:system-ui,sans-serif;font-size:13px}
-.sl input[type=range]{width:100%;accent-color:var(--sig)}
-.row2{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px;font-size:12.5px;color:var(--ink2)}
-select{font:inherit;font-size:12.5px;padding:3px 6px;border:1px solid var(--line);border-radius:4px;background:#fff}
-.score{margin-left:auto;font-family:ui-monospace,Menlo,monospace;font-size:12px;padding:3px 8px;border-radius:4px;background:var(--soft)}
-.score.hi{background:rgba(10,143,134,.12);color:var(--sig)}
-.score.lo{color:var(--mute)}
-.flag{font-size:12px;padding:6px 9px;border-left:3px solid var(--warn);background:#fff7ed;margin-top:8px;color:#7c2d12}
-.flag.bad{border-color:var(--bad);background:#fef2f2;color:#7f1d1d}
-svg text{font-family:ui-monospace,Menlo,monospace}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2);margin-top:8px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;font-family:ui-monospace,Menlo,monospace;font-weight:500;font-size:10.5px;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--ink);padding:6px 6px 6px 0}
-td{border-bottom:1px solid var(--line);padding:7px 6px 7px 0;vertical-align:top}
-.weights{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:12px}
-.weights input{width:100%;font:inherit;padding:3px 5px;border:1px solid var(--line);border-radius:4px}
-.weights label{font-family:ui-monospace,Menlo,monospace;font-size:10px;text-transform:uppercase;color:var(--ink2)}
-.help{font-size:12.5px;color:var(--ink2)}
-.help li{margin:0 0 4px 16px}
-footer{padding:18px 32px 30px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-footer a{color:var(--ink2)}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:5px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
-.toast.on{opacity:1}
-</style>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1321">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 </head>
 <body>
 <header>
+  <button id="installApp" class="install" hidden>⤓ Install app</button>
   <div class="k mono"><span class="dot"></span>open source · runs in your browser · no data leaves your device</div>
   <h1>AI Use Case Canvas</h1>
   <p>Score AI use cases by business value, feasibility, data readiness and risk, check them against the EU AI Act risk tiers and see your priorities on one matrix. Built for AI managers, product owners and transformation teams.</p>
@@ -123,99 +73,12 @@ footer a{color:var(--ink2)}
 </main>
 
 <footer>
-  <span>AI Use Case Canvas · MIT License · built by Harish Thotli</span>
+  <span>AI Use Case Canvas v1.0.0 · MIT License · built by Harish Thotli</span>
   <span class="mono">data is stored only in this browser (localStorage)</span>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>
-const KEY='ai-use-case-canvas-v1';
-const TIERS={minimal:'Minimal risk',limited:'Limited risk (transparency duties)',high:'High risk',prohibited:'Prohibited practice'};
-const COL={minimal:'#0a8f86',limited:'#0a8f86',high:'#c2410c',prohibited:'#b91c1c'};
-let state={weights:{V:4,F:3,D:2,R:2},items:[]};
-const uid=()=>Math.random().toString(36).slice(2,9);
-const blank=()=>({id:uid(),name:'New use case',area:'',V:3,F:3,D:3,R:2,tier:'minimal',hitl:true});
-const SAMPLE=[
- {name:'Knowledge assistant for service staff',area:'Service',V:4,F:4,D:3,R:2,tier:'limited',hitl:true},
- {name:'Draft replies for customer e-mails',area:'Customer service',V:4,F:5,D:4,R:2,tier:'limited',hitl:true},
- {name:'Tender / quotation document analysis',area:'Sales',V:5,F:3,D:3,R:2,tier:'minimal',hitl:true},
- {name:'Invoice and delivery-note extraction',area:'Finance',V:3,F:4,D:4,R:1,tier:'minimal',hitl:true},
- {name:'IT ticket classification agent',area:'IT',V:3,F:5,D:4,R:1,tier:'minimal',hitl:false},
- {name:'CV pre-screening for recruiting',area:'HR',V:3,F:3,D:2,R:5,tier:'high',hitl:true}
-];
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.items)state=s;}catch(e){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
-function score(u){const w=state.weights,sum=w.V+w.F+w.D+w.R||1;const raw=(w.V*u.V+w.F*u.F+w.D*u.D+w.R*(6-u.R))/sum;let s=Math.round((raw-1)/4*100);if(u.tier==='prohibited')s=0;return s;}
-function next(u){if(u.tier==='prohibited')return'Stop – not permitted';const s=score(u);if(u.tier==='high')return'Legal & conformity check first';if(s>=70&&u.F>=4)return'Quick win – pilot now';if(s>=70)return'Strategic – plan & fund';if(s>=50)return u.D<3?'Fix data first':'Validate with business';return'Park for later';}
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800);}
-function ranked(){return [...state.items].sort((a,b)=>score(b)-score(a));}
-
-function renderList(){
- const L=document.getElementById('list');L.innerHTML='';
- const order=ranked().map(u=>u.id);
- if(!state.items.length){L.innerHTML='<div class="card help">No use cases yet. Add one or load the example set.</div>';return;}
- state.items.forEach(u=>{
-  const d=document.createElement('div');d.className='uc';const s=score(u);
-  d.innerHTML=`<div class="top"><span class="rank">#${order.indexOf(u.id)+1}</span>
-   <input type="text" data-k="name" value="${esc(u.name)}" aria-label="Use case name">
-   <input type="text" class="area" data-k="area" value="${esc(u.area)}" placeholder="Business area" aria-label="Business area">
-   <button class="ghost" data-del title="Remove">✕</button></div>
-   <div class="sl">${[['V','Value'],['F','Feasibility'],['D','Data'],['R','Risk']].map(([k,l])=>`<div><label>${l} <b>${u[k]}</b><input type="range" min="1" max="5" step="1" data-k="${k}" value="${u[k]}" aria-label="${l}"></label></div>`).join('')}</div>
-   <div class="row2"><label>EU AI Act tier <select data-k="tier">${Object.entries(TIERS).map(([k,v])=>`<option value="${k}" ${u.tier===k?'selected':''}>${v}</option>`).join('')}</select></label>
-   <label><input type="checkbox" data-k="hitl" ${u.hitl?'checked':''}> human in the loop</label>
-   <span class="score ${s>=70?'hi':s<50?'lo':''}">${s}/100 · ${next(u)}</span></div>
-   ${u.tier==='prohibited'?'<div class="flag bad">Prohibited practice under the EU AI Act (e.g. social scoring, manipulative techniques). Do not build.</div>':''}
-   ${u.tier==='high'?'<div class="flag">High-risk tier: plan risk management, data governance, documentation, human oversight and conformity assessment before rollout.</div>':''}
-   ${(u.tier!=='minimal'&&!u.hitl)?'<div class="flag">Consider a human-in-the-loop step for this tier.</div>':''}`;
-  d.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;let v=e.target.type==='checkbox'?e.target.checked:e.target.value;if('VFDR'.includes(k)&&k.length===1)v=+v;u[k]=v;save();if(e.target.type==='range'){e.target.parentElement.querySelector('b').textContent=v;}renderSide();if(e.type==='input'&&(e.target.type==='range'||e.target.tagName==='SELECT'||e.target.type==='checkbox'))refreshCard(d,u);});
-  d.querySelector('[data-del]').onclick=()=>{state.items=state.items.filter(x=>x.id!==u.id);save();render();};
-  L.appendChild(d);
- });
-}
-function refreshCard(d,u){const s=score(u);const el=d.querySelector('.score');el.className='score '+(s>=70?'hi':s<50?'lo':'');el.textContent=`${s}/100 · ${next(u)}`;const order=ranked().map(x=>x.id);document.querySelectorAll('.uc').forEach((c,i)=>{const it=state.items[i];if(it)c.querySelector('.rank').textContent='#'+(order.indexOf(it.id)+1);});d.querySelectorAll('.flag').forEach(f=>f.remove());const r2=d.querySelector('.row2');let h='';if(u.tier==='prohibited')h+='<div class="flag bad">Prohibited practice under the EU AI Act (e.g. social scoring, manipulative techniques). Do not build.</div>';if(u.tier==='high')h+='<div class="flag">High-risk tier: plan risk management, data governance, documentation, human oversight and conformity assessment before rollout.</div>';if(u.tier!=='minimal'&&!u.hitl)h+='<div class="flag">Consider a human-in-the-loop step for this tier.</div>';r2.insertAdjacentHTML('afterend',h);}
-
-function renderSide(){
- const S=document.getElementById('matrix');const W=420,H=380,p={l:46,r:14,t:14,b:42};const iw=W-p.l-p.r,ih=H-p.t-p.b;
- const x=v=>p.l+(v-1)/4*iw, y=v=>p.t+(5-v)/4*ih;
- let g=`<rect x="${p.l}" y="${p.t}" width="${iw}" height="${ih}" fill="#fff" stroke="#dcdfe6"/>
- <line x1="${x(3)}" y1="${p.t}" x2="${x(3)}" y2="${p.t+ih}" stroke="#dcdfe6" stroke-dasharray="3 4"/>
- <line x1="${p.l}" y1="${y(3)}" x2="${p.l+iw}" y2="${y(3)}" stroke="#dcdfe6" stroke-dasharray="3 4"/>
- <text x="${x(4)}" y="${p.t+16}" font-size="10" fill="#0a8f86" text-anchor="middle">QUICK WINS</text>
- <text x="${x(2)}" y="${p.t+16}" font-size="10" fill="#7a8194" text-anchor="middle">STRATEGIC BETS</text>
- <text x="${x(4)}" y="${p.t+ih-8}" font-size="10" fill="#7a8194" text-anchor="middle">NICE TO HAVE</text>
- <text x="${x(2)}" y="${p.t+ih-8}" font-size="10" fill="#7a8194" text-anchor="middle">PARK</text>
- <text x="${p.l+iw/2}" y="${H-8}" font-size="10.5" fill="#3a4255" text-anchor="middle">FEASIBILITY →</text>
- <text x="14" y="${p.t+ih/2}" font-size="10.5" fill="#3a4255" text-anchor="middle" transform="rotate(-90 14 ${p.t+ih/2})">BUSINESS VALUE →</text>`;
- for(let i=1;i<=5;i++){g+=`<text x="${x(i)}" y="${p.t+ih+14}" font-size="9.5" fill="#7a8194" text-anchor="middle">${i}</text><text x="${p.l-8}" y="${y(i)+3}" font-size="9.5" fill="#7a8194" text-anchor="end">${i}</text>`;}
- const seen={};
- ranked().forEach((u,i)=>{const k=u.F+'-'+u.V;const n=seen[k]=(seen[k]||0)+1;const ox=(n-1)*9,oy=(n-1)*-7;const r=5+u.D*2.2;
-  g+=`<g><title>${esc(u.name)} – score ${score(u)}</title><circle cx="${x(u.F)+ox}" cy="${y(u.V)+oy}" r="${r}" fill="${COL[u.tier]}" fill-opacity=".22" stroke="${COL[u.tier]}" stroke-width="1.4"/>
-  <text x="${x(u.F)+ox}" y="${y(u.V)+oy+3.5}" font-size="10" text-anchor="middle" fill="#0d1321">${i+1}</text></g>`;});
- S.innerHTML=g;
- const tb=document.querySelector('#rank tbody');
- tb.innerHTML=ranked().map((u,i)=>`<tr><td class="mono">${i+1}</td><td>${esc(u.name)}<div class="help">${esc(u.area)}${u.area?' · ':''}${TIERS[u.tier]}</div></td><td class="mono">${score(u)}</td><td>${next(u)}</td></tr>`).join('')||'<tr><td colspan="4" class="help">—</td></tr>';
-}
-function render(){renderList();renderSide();['V','F','D','R'].forEach(k=>document.getElementById('w'+k).value=state.weights[k]);}
-
-function toCsv(){const h=['Rank','Use case','Area','Value','Feasibility','Data','Risk','EU AI Act tier','Human in the loop','Score','Next step'];
- const rows=ranked().map((u,i)=>[i+1,u.name,u.area,u.V,u.F,u.D,u.R,TIERS[u.tier],u.hitl?'yes':'no',score(u),next(u)]);
- return [h,...rows].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');}
-function toMd(){let m='| # | Use case | Area | V | F | D | R | EU AI Act | Score | Next step |\n|---|---|---|---|---|---|---|---|---|---|\n';
- ranked().forEach((u,i)=>{m+=`| ${i+1} | ${u.name} | ${u.area} | ${u.V} | ${u.F} | ${u.D} | ${u.R} | ${TIERS[u.tier]} | ${score(u)} | ${next(u)} |\n`;});return m;}
-function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);}
-
-document.getElementById('add').onclick=()=>{state.items.push(blank());save();render();};
-document.getElementById('sample').onclick=()=>{state.items=SAMPLE.map(s=>({id:uid(),...s}));save();render();toast('Example set loaded');};
-document.getElementById('clear').onclick=()=>{if(state.items.length&&!confirmClear())return;state.items=[];save();render();};
-function confirmClear(){const b=document.getElementById('clear');if(b.dataset.armed){delete b.dataset.armed;b.textContent='Clear all';return true;}b.dataset.armed=1;b.textContent='Click again to clear';setTimeout(()=>{delete b.dataset.armed;b.textContent='Clear all';},2500);return false;}
-document.getElementById('exportCsv').onclick=()=>download('ai-use-cases.csv',toCsv(),'text/csv');
-document.getElementById('exportJson').onclick=()=>download('ai-use-cases.json',JSON.stringify(state,null,2),'application/json');
-document.getElementById('exportMd').onclick=async()=>{try{await navigator.clipboard.writeText(toMd());toast('Markdown table copied');}catch(e){download('ai-use-cases.md',toMd(),'text/markdown');}};
-document.getElementById('importJson').onclick=()=>document.getElementById('file').click();
-document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const s=JSON.parse(t);if(!s.items)throw 0;state=s;save();render();toast('Loaded');}catch(_){toast('Not a valid canvas file');}});};
-['V','F','D','R'].forEach(k=>document.getElementById('w'+k).addEventListener('input',e=>{state.weights[k]=Math.max(0,+e.target.value||0);save();renderList();renderSide();}));
-load();if(!state.items.length)state.items=SAMPLE.map(s=>({id:uid(),...s}));render();
-</script>
+<script src="js/scoring.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
