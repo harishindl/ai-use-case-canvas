@@ -43,7 +43,7 @@ ai-use-case-canvas/
 ├── js/app.js               # state, rendering, matrix, exports, PWA install
 ├── manifest.webmanifest    # installable app metadata
 ├── sw.js                   # offline support (service worker)
-├── assets/icons/           # app icons (SVG, 192, 512, maskable)
+├── icons/                  # app icons (SVG, 192, 512, maskable)
 └── docs/                   # screenshot and demo
 ```
 
